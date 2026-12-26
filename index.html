@@ -1,0 +1,77 @@
+<html>
+
+<head>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+JP+N&display=swap');
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .circle-text-wrapper {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      display: grid;
+      place-items: center;
+    }
+
+    .center-image {
+      border-radius: 50%;
+      clip-path: circle(50% at 50% 50%);
+      z-index: 1;
+    }
+
+    .center-image > img {
+        width: 360px;
+        height: 360px;
+        object-fit: cover;
+    }
+
+    .circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      /* 12秒かけて1周し、無限に繰り返す */
+      animation: spin 12s linear infinite;
+      z-index: -1;
+    }
+
+    .circle-text {
+      font-family: "WDXL Lubrifont JP N", sans-serif;
+      font-size: 11.3px;
+      letter-spacing: 3.2px;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(-360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="circle-text-wrapper">
+    <a href="https://x.com/4n0x2me" class="center-image"><img src="./icon.png" /></a>
+    <svg viewBox="0 0 200 200" class="circle-svg">
+      <!-- 中心(100,100)、半径70の円 -->
+      <path id="circlePath" d="M 100, 30 a 70,70 0 1,1 0,140 a 70,70 0 1,1 0,-140" fill="none" />
+      <text class="circle-text">
+        <textPath href="#circlePath">
+          スーパー最強アルティメットエクストリーム天才ジーニアスハイパーウルトラ美少女
+        </textPath>
+      </text>
+    </svg>
+  </div>
+</body>
+
+</html>
